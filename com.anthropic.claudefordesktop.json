@@ -1,0 +1,347 @@
+{
+  "title": "com.anthropic.claudefordesktop",
+  "description": "com.anthropic.claudefordesktop: Managed preferences for Claude Desktop covering Anthropic's Enterprise Configuration, Telemetry, and Network/Egress documentation. IMPORTANT: Use Jamf Pro's 'Add/Remove properties' button to select ONLY the keys you intend to enforce. Do NOT leave unused optional keys enabled as empty strings or null values, as writing empty/null values to the plist can cause unexpected behavior. Documentation: Enterprise Configuration (https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop) | Telemetry (https://claude.com/docs/third-party/claude-desktop/telemetry) | 3P Configuration Reference (https://claude.com/docs/third-party/claude-desktop/configuration)",
+  "properties": {
+    "forceLoginOrgUUID": {
+      "title": "Force Login Organization UUID",
+      "description": "forceLoginOrgUUID: Require login to belong to specific organization(s). Enter a single UUID string (also pre-selects the org at login), or a JSON array saved as a single string such as [\"uuid-1\",\"uuid-2\"] to allow multiple orgs without pre-selection. Do not leave empty or null; omit this property if unused.",
+      "type": "string",
+      "property_order": 5,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "enforceConsoleSignInOrgList": {
+      "title": "Enforce Console Sign-In Org List",
+      "description": "enforceConsoleSignInOrgList: When true, enforces forceLoginOrgUUID for Claude Console (API) sign-ins as well. Requires v3.1623.0+ and machine-level deployment.",
+      "type": "boolean",
+      "default": false,
+      "property_order": 8,
+      "links": [
+        {
+          "rel": "Anthropic 3P Configuration Reference",
+          "href": "https://claude.com/docs/third-party/claude-desktop/configuration"
+        }
+      ]
+    },
+    "deploymentOrganizationUuid": {
+      "title": "Deployment Organization UUID",
+      "description": "deploymentOrganizationUuid: Tags telemetry and support diagnostics with your organization UUID so Anthropic support can locate reported issues. Do not leave empty or null; omit this property if unused.",
+      "type": "string",
+      "property_order": 10,
+      "links": [
+        {
+          "rel": "Anthropic 3P Configuration Reference",
+          "href": "https://claude.com/docs/third-party/claude-desktop/configuration"
+        }
+      ]
+    },
+    "disableNonessentialTelemetry": {
+      "title": "Disable Non-Essential Telemetry",
+      "description": "disableNonessentialTelemetry: Stops product-usage analytics from leaving the device. In v20.3155.0+, also removes Send feedback and /feedback in Code sessions and disables automatic plugin updates in local Code sessions.",
+      "type": "boolean",
+      "default": false,
+      "property_order": 15,
+      "links": [
+        {
+          "rel": "Anthropic Telemetry Documentation",
+          "href": "https://claude.com/docs/third-party/claude-desktop/telemetry"
+        }
+      ]
+    },
+    "disableEssentialTelemetry": {
+      "title": "Disable Essential Telemetry",
+      "description": "disableEssentialTelemetry: When true, prevents crash and error reports from leaving the device.",
+      "type": "boolean",
+      "default": false,
+      "property_order": 20,
+      "links": [
+        {
+          "rel": "Anthropic Telemetry Documentation",
+          "href": "https://claude.com/docs/third-party/claude-desktop/telemetry"
+        }
+      ]
+    },
+    "disableNonessentialServices": {
+      "title": "Disable Non-Essential Services",
+      "description": "disableNonessentialServices: Disables non-essential external services (for example, prevents drawings and charts in conversations from reaching external sites).",
+      "type": "boolean",
+      "default": false,
+      "property_order": 25,
+      "links": [
+        {
+          "rel": "Anthropic Telemetry Documentation",
+          "href": "https://claude.com/docs/third-party/claude-desktop/telemetry"
+        }
+      ]
+    },
+    "otlpEndpoint": {
+      "title": "OpenTelemetry (OTLP) Collector Endpoint",
+      "description": "otlpEndpoint: URL of your organization's OpenTelemetry collector to export session logs, metrics, and traces. Do not leave empty or null; omit this property if unused.",
+      "type": "string",
+      "property_order": 30,
+      "links": [
+        {
+          "rel": "Anthropic Telemetry Documentation",
+          "href": "https://claude.com/docs/third-party/claude-desktop/telemetry"
+        }
+      ]
+    },
+    "disableAutoUpdates": {
+      "title": "Disable Automatic Updates",
+      "description": "disableAutoUpdates: Set to true when your MDM manages Claude Desktop versions. Leave omitted or false to let the app self-update.",
+      "type": "boolean",
+      "default": false,
+      "property_order": 35,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "autoUpdaterEnforcementHours": {
+      "title": "Auto-Updater Enforcement Hours",
+      "description": "autoUpdaterEnforcementHours: Number of hours (1–72) before forcefully restarting Claude Desktop to apply a prepared update.",
+      "type": "integer",
+      "default": 72,
+      "minimum": 1,
+      "maximum": 72,
+      "property_order": 40,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "disableConnectorSignInInApp": {
+      "title": "Disable In-App Connector Sign-In",
+      "description": "disableConnectorSignInInApp: When true, connector sign-ins started in Claude Desktop finish in the browser instead of in-app. Does not cover local Code/Cowork MCP server sign-ins. Requires v2.26454.0+ and an app restart.",
+      "type": "boolean",
+      "default": false,
+      "property_order": 45,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "effortLevel": {
+      "title": "Default Effort Level (Claude Code)",
+      "description": "effortLevel: Sets the default effort level for Claude Code sessions in Claude Desktop at the start of every session. Does not apply to Cowork sessions. Requires v1.25927.0+. Omit this property if you do not want to enforce a default.",
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "options": {
+        "enum_titles": [
+          "Low",
+          "Medium",
+          "High",
+          "Extra High (xhigh)",
+          "Max"
+        ]
+      },
+      "property_order": 50,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "isClaudeCodeForDesktopEnabled": {
+      "title": "Enable Claude Code in Desktop",
+      "description": "isClaudeCodeForDesktopEnabled: Enable or disable Claude Code access inside Claude Desktop.",
+      "type": "boolean",
+      "default": true,
+      "property_order": 55,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "isDesktopExtensionEnabled": {
+      "title": "Enable Desktop Extensions",
+      "description": "isDesktopExtensionEnabled: Enable or disable desktop extensions. Do not set to false if you intend to use the in-app extension allowlist.",
+      "type": "boolean",
+      "default": true,
+      "property_order": 60,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "isDesktopExtensionDirectoryEnabled": {
+      "title": "Enable Desktop Extension Directory",
+      "description": "isDesktopExtensionDirectoryEnabled: Enable or disable access to the desktop extension directory. Do not set to false if you intend to use the in-app extension allowlist.",
+      "type": "boolean",
+      "default": true,
+      "property_order": 65,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "isLocalDevMcpEnabled": {
+      "title": "Enable Local Dev MCP Servers",
+      "description": "isLocalDevMcpEnabled: Enable or disable local Model Context Protocol (MCP) servers.",
+      "type": "boolean",
+      "default": true,
+      "property_order": 70,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "secureVmFeaturesEnabled": {
+      "title": "Enable Local Cowork Tasks (Secure VM)",
+      "description": "secureVmFeaturesEnabled: Enable or disable Cowork tasks that run locally on the user's computer. Does not affect cloud-based Cowork tasks.",
+      "type": "boolean",
+      "default": true,
+      "property_order": 75,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "allowedWorkspaceFolders": {
+      "title": "Allowed Workspace Folders (Cowork)",
+      "description": "allowedWorkspaceFolders: Filepaths the user is allowed to mount to Cowork. Do not leave empty or null; omit this property via Add/Remove properties for unrestricted access.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Folder Path"
+      },
+      "property_order": 80,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "computerUseEnabled": {
+      "title": "Enable Computer Use",
+      "description": "computerUseEnabled: Set to false to disable computer use on this Mac for all accounts (does not disable folders in Claude Duet for Mac). Setting true does not turn it on. Requires v5.1231.0+.",
+      "type": "boolean",
+      "default": false,
+      "property_order": 85,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "quickWriteEnabled": {
+      "title": "Enable Quick Write (Beta)",
+      "description": "quickWriteEnabled: Set to true to allow Quick Write for personal Free/Pro/Max/Ultra accounts on this Mac, or false to disable it. If any Claude Desktop device policy is deployed and this key is omitted, Quick Write defaults to off. Requires v19.28495.0+.",
+      "type": "boolean",
+      "default": false,
+      "property_order": 90,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "coworkEDRIntegration": {
+      "title": "Cowork EDR Sensor Package Path (Beta)",
+      "description": "coworkEDRIntegration: Full local file path to your EDR vendor's signed sensor package on the user's Mac. Do not leave empty or null; omit this property if not used.",
+      "type": "string",
+      "property_order": 95,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "coworkEDRIntegrationVendor": {
+      "title": "Cowork EDR Vendor ID (Beta)",
+      "description": "coworkEDRIntegrationVendor: Your EDR vendor's identifier in lowercase. Do not leave empty or null; omit this property if not used.",
+      "type": "string",
+      "property_order": 100,
+      "links": [
+        {
+          "rel": "Anthropic Enterprise Configuration Documentation",
+          "href": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop"
+        }
+      ]
+    },
+    "allowedEgressHosts": {
+      "title": "Allowed Egress Hosts",
+      "description": "allowedEgressHosts: Restricts which external network hosts the agent sandbox can reach. Do not leave empty or null; omit this property via Add/Remove properties for default behavior.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "title": "Hostname"
+      },
+      "property_order": 105,
+      "links": [
+        {
+          "rel": "Anthropic 3P Configuration Reference",
+          "href": "https://claude.com/docs/third-party/claude-desktop/configuration"
+        }
+      ]
+    },
+    "egressProxyUrl": {
+      "title": "Egress Proxy Server URL",
+      "description": "egressProxyUrl: Corporate proxy server URL for outbound Claude Desktop connections. Do not leave empty or null; omit this property if unused.",
+      "type": "string",
+      "property_order": 110,
+      "links": [
+        {
+          "rel": "Anthropic 3P Configuration Reference",
+          "href": "https://claude.com/docs/third-party/claude-desktop/configuration"
+        }
+      ]
+    },
+    "egressProxyPacUrl": {
+      "title": "Egress Proxy Auto-Config (PAC) URL",
+      "description": "egressProxyPacUrl: Corporate PAC file URL for outbound proxy configuration. Do not leave empty or null; omit this property if unused.",
+      "type": "string",
+      "property_order": 115,
+      "links": [
+        {
+          "rel": "Anthropic 3P Configuration Reference",
+          "href": "https://claude.com/docs/third-party/claude-desktop/configuration"
+        }
+      ]
+    },
+    "workspaceVmIpv6Enabled": {
+      "title": "Enable IPv6 in Workspace VM",
+      "description": "workspaceVmIpv6Enabled: Controls whether IPv6 is enabled inside the local workspace VM (formerly coworkVmIpv6Enabled prior to v19.28495.0).",
+      "type": "boolean",
+      "default": true,
+      "property_order": 120,
+      "links": [
+        {
+          "rel": "Anthropic 3P Configuration Reference",
+          "href": "https://claude.com/docs/third-party/claude-desktop/configuration"
+        }
+      ]
+    }
+  }
+}
