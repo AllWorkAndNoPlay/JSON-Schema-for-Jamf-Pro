@@ -1,5 +1,5 @@
 schemas for:
 
-* com.anthropic.claudefordesktop.json
-* com.apple.SetupAssistant.managed.json
-* us.zoom.config.json
+* com.anthropic.claudefordesktop
+* com.apple.SetupAssistant.managed
+* us.zoom.config
